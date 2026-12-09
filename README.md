@@ -43,7 +43,7 @@ Turn on *OSC on FOH call* to send `/talkback/foh "<channel>" "<what was said>"` 
 
 Download the latest build from **Actions → Build installers → Artifacts** (or from **Releases** for tagged versions):
 
-- **Mac (Apple Silicon):** `.dmg`. The app isn't notarised yet, so the first time, right-click the app → **Open**. Allow microphone access when macOS asks.
+- **Mac (Apple Silicon):** the `-mac.pkg` installer (or the `.dmg`). It isn't notarised yet, so if macOS blocks it, right-click the file → **Open**. Allow microphone access when macOS asks.
 - **Windows:** `-setup.exe` (or `.msi`).
 
 ### Windows note
