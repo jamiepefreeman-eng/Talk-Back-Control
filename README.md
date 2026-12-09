@@ -61,7 +61,7 @@ npm run dev                    # run in development
 npm run build                  # make installers
 ```
 
-Pushing to `main` builds Mac + Windows installers on GitHub Actions. Pushing a tag like `v0.1.0` also publishes a Release.
+Pushing to `main` builds Mac + Windows installers on GitHub Actions. Pushing a version tag (e.g. `0.1.0`) also publishes a Release, or run the workflow by hand with a tag name.
 
 **Model choice:** `base.en` is the default (fast, good accuracy). `small.en` is more accurate but about 3× slower. Run `scripts/get-model.sh small.en` and delete the base file before building, or point *Custom model file* at any Whisper `.bin`.
 
