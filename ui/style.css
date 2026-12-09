@@ -20,7 +20,7 @@ h2{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:10px}
 /* header */
 header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand svg{width:34px;height:34px;flex:none}
+.brand img{width:38px;height:38px;flex:none;display:block}
 .brand h1{font-size:22px;font-weight:600}
 .brand small{display:block;color:var(--mute);font-size:12px;margin-top:-2px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:#1f1f1f;border:1px solid #333;font-size:13px;max-width:420px}
