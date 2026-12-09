@@ -3,7 +3,7 @@ name: Build installers
 on:
   push:
     branches: [main]
-    tags: ['v*', '[0-9]*']
+    tags: ['v*', 'V*', '[0-9]*']
   pull_request:
   workflow_dispatch:
     inputs:
