@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talk Back Control</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill="none" stroke="#CF8035" stroke-width="5" stroke-dasharray="80 22" stroke-dashoffset="-6"/><path d="M20 7v27M13 14h15M14 21h11" stroke="#f1f1f1" stroke-width="4" stroke-linecap="square"/></svg>
+    <div><h1>Talk Back Control</h1><small>designed by Freeman Creative</small></div>
+  </div>
+  <span class="pill" id="status"><i></i><span>Stopped</span></span>
+  <div class="hbtns">
+    <button class="pri" id="btnListen">Start listening</button>
+    <button id="btnDemo">Demo</button>
+    <button id="btnFull" title="Full screen (F)">Full screen</button>
+  </div>
+</header>
+
+<div id="alert" role="alert">
+  <b id="alertWho">MD → FOH</b>
+  <p id="alertText"></p>
+  <button id="btnAck">Acknowledge (Space)</button>
+</div>
+
+<main>
+<aside id="left">
+  <h2>Audio interface</h2>
+  <div class="row">
+    <select id="dev" style="flex:1" aria-label="Audio interface"><option value="">System default input</option></select>
+    <button id="btnRefresh" title="Refresh list" aria-label="Refresh interface list">↻</button>
+  </div>
+  <p class="note" id="devInfo"></p>
+  <div id="missing" class="warn"></div>
+  <h2 style="margin-top:16px">Talkback channels</h2>
+  <div id="chans"></div>
+  <button id="btnAddCh" style="width:100%">+ Add channel</button>
+  <p class="note">Patch each talkback mic to its own input. Every channel is transcribed separately, so two people can talk at once. Drag the white line on each meter to just above that mic's noise: the green lamp should light only when someone talks.</p>
+</aside>
+
+<section id="feedWrap">
+  <div class="bar">
+    <div class="tabs" id="tabs"></div>
+    <span class="sp"></span>
+    <label class="chk" style="font-size:13px;color:var(--mute)">Text <input type="range" id="fs" min="16" max="44" value="22" style="width:90px;min-height:0;padding:0"></label>
+    <button id="btnCopy">Copy</button>
+    <button id="btnSave">Save .txt</button>
+    <button id="btnClear">Clear</button>
+  </div>
+  <div id="feed" aria-live="polite"></div>
+  <div class="reply-bar">
+    <button data-q="Copy that">Copy that</button>
+    <button data-q="Working on it">Working on it</button>
+    <button data-q="Done, check it now">Done</button>
+    <input id="replyIn" placeholder="Type a note from FOH…" aria-label="FOH note">
+    <button class="pri" id="btnReply">Log</button>
+  </div>
+</section>
+
+<aside id="right">
+  <h2>Calls FOH (fires alert)</h2>
+  <div class="chips" id="kwFoh"></div>
+  <form class="add" id="addFoh"><input placeholder="e.g. hey Jamie" aria-label="New FOH call phrase"><button>Add</button></form>
+  <h2>Highlight words</h2>
+  <div class="chips" id="kwHi"></div>
+  <form class="add" id="addHi"><input placeholder="e.g. wedge" aria-label="New highlight word"><button>Add</button></form>
+  <h2>Alert</h2>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="optChime"> Chime</label>
+    <label class="chk"><input type="checkbox" id="optFlash"> Flash screen</label>
+  </div>
+  <div class="row"><label class="chk"><input type="checkbox" id="optAny"> Any channel can call FOH</label></div>
+
+  <details>
+    <summary>Speech engine</summary>
+    <label class="field">Words to expect (names, song titles, gear)
+      <textarea id="vocab" placeholder="e.g. Jamie, Way Maker, Goodness of God, Nord, X32"></textarea>
+    </label>
+    <label class="field">Channels transcribed at the same time
+      <select id="workers"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </label>
+    <label class="field">Language
+      <select id="language"><option value="en">English</option><option value="auto">Auto-detect (multilingual model only)</option><option value="fr">French</option><option value="es">Spanish</option></select>
+    </label>
+    <label class="field">Custom model file (optional)
+      <input id="modelPath" placeholder="Leave blank to use the built-in model">
+    </label>
+    <p class="note" id="modelInfo"></p>
+    <p class="note">Runs fully offline on this computer. Changes apply next time you press Start listening.</p>
+  </details>
+
+  <details>
+    <summary>OSC on FOH call</summary>
+    <label class="chk" style="margin-bottom:10px"><input type="checkbox" id="oscOn"> Send OSC when the MD calls FOH</label>
+    <div class="grid2">
+      <label class="field">Host <input id="oscHost"></label>
+      <label class="field">Port <input id="oscPort" inputmode="numeric"></label>
+    </div>
+    <label class="field">Address <input id="oscAddr"></label>
+    <button id="btnOscTest" style="width:100%">Send test</button>
+    <p class="note">Sends the address with two text arguments: channel name and what was said. Point it at Bitfocus Companion, QLab or your console.</p>
+  </details>
+
+  <p class="note" style="margin-top:14px">Keys: <b>Space</b> acknowledge · <b>L</b> listen · <b>D</b> demo · <b>F</b> full screen</p>
+</aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
